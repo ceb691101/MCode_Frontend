@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* ============================================================================
+ * MCode design tokens
+ * Same visual language as NCRE (calm, corporate: white cards on a light
+ * blue-grey page, hairline borders, very light shadows, 10-12px radii, 8px
+ * rhythm) but in the MIS reporting colours: EDL maroon #7A0000 with the gold
+ * of the EDL emblem as a small accent.
+ * Use these names (brand-*, ink-*, gold-*) instead of hex values in JSX.
+ * ========================================================================== */
+@theme {
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Brand: EDL / MIS maroon */
+  --color-brand-50: #fdf3f3;
+  --color-brand-100: #fbe4e4;
+  --color-brand-200: #f6cccc;
+  --color-brand-300: #eba3a3;
+  --color-brand-400: #d96a6a;
+  --color-brand-500: #c03b3b;
+  --color-brand-600: #a11f1f;
+  --color-brand-700: #7a0000; /* PRIMARY (MIS) */
+  --color-brand-800: #620000;
+  --color-brand-900: #4a0000;
+  --color-brand-950: #2e0000;
+
+  /* Accent: EDL emblem gold (small touches only) */
+  --color-gold-100: #fff7cc;
+  --color-gold-300: #ffe766;
+  --color-gold-400: #f5d000;
+  --color-gold-600: #b38f00;
+
+  /* Ink: blue-grey neutrals (as NCRE) */
+  --color-ink-50: #f8fafc;
+  --color-ink-100: #f4f7fa; /* page background */
+  --color-ink-200: #e6ebf2; /* hairline border */
+  --color-ink-300: #d3dbe6;
+  --color-ink-400: #aab5c4;
+  --color-ink-500: #7c8798; /* muted text */
+  --color-ink-600: #5b6676; /* secondary text */
+  --color-ink-700: #414c5c; /* body text */
+  --color-ink-800: #2b3441; /* headings */
+  --color-ink-900: #1a212c; /* page titles */
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.03);
+  --shadow-raised: 0 12px 32px -12px rgb(74 0 0 / 0.25);
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-ink-700);
+  background: var(--color-ink-100);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numbers in columns line up */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Login background: slow drifting light (see LiveGridBackground) */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(8vw, 6vh) scale(1.12);
+  }
+}
+.login-aurora {
+  animation: aurora-drift 22s ease-in-out infinite;
+}
+.login-aurora-2 {
+  animation: aurora-drift 28s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---- Printing / Save as PDF: A4 portrait, everything inside the page width ---- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm;
+  }
+  html,
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact; /* keep chart colours and card tints */
+  }
+  /* Charts are drawn at screen size; scale them down to the page width */
+  .recharts-responsive-container,
+  .recharts-wrapper {
+    width: 100% !important;
+  }
+  .recharts-surface {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  /* Table header row repeats on every page; rows are not split */
+  thead {
+    display: table-header-group;
+  }
+  tr {
+    break-inside: avoid;
+  }
+}
